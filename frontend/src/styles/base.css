@@ -1,0 +1,182 @@
+:root {
+  --motion-instant: 150ms;
+  --motion-fast: 200ms;
+  --motion-normal: 300ms;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
+    background-color: var(--color-surface-base);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--leading-base);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  figure,
+  blockquote,
+  dl,
+  dd {
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: var(--leading-tight);
+    font-weight: var(--font-weight-strong);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    color: var(--color-text-primary);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  a {
+    color: var(--color-link);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+}
+
+/* Ensure links and buttons with inverse/white background ALWAYS show pitch black text & icons */
+.bg-inverse,
+a.bg-inverse,
+button.bg-inverse,
+[class*='bg-inverse'] {
+  background-color: var(--color-inverse);
+  color: var(--color-ink-inverse) !important;
+}
+
+.bg-inverse:hover,
+a.bg-inverse:hover,
+button.bg-inverse:hover,
+[class*='bg-inverse']:hover {
+  background-color: var(--color-inverse-hover);
+  color: var(--color-ink-inverse) !important;
+}
+
+.bg-inverse svg,
+a.bg-inverse svg,
+button.bg-inverse svg,
+[class*='bg-inverse'] svg {
+  stroke: var(--color-ink-inverse) !important;
+  color: var(--color-ink-inverse) !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Motion is enabled by GSAP only after it initialises, so content is never
+   hidden if JavaScript fails. */
+.js-motion [data-reveal] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js-motion [data-reveal] {
+    opacity: 1;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-ink);
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--spacing-4);
+  top: calc(var(--spacing-4) * -4);
+  z-index: 100;
+  padding: var(--spacing-2) var(--spacing-3);
+  background-color: var(--color-inverse);
+  color: var(--color-ink-inverse);
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+}
+
+.skip-link:focus-visible {
+  top: var(--spacing-2);
+}
+
+/* Modern dark-themed scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: var(--radius-xs);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-subtle);
+}
