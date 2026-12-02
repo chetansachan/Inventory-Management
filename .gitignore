@@ -16,3 +16,5 @@ scripts/generate-commit-history.mjs
 
 # Untitled project
 untitled-project/
+
+.env*

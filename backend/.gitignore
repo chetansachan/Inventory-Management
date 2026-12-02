@@ -1,0 +1,22 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.local
+*.log
+.DS_Store
+playwright-report/
+test-results/
+
+# Commit history script (do not commit)
+generate-history.mjs
+backdate-commits.mjs
+scripts/backdate-commits.mjs
+scripts/generate-commit-history.mjs
+
+# Untitled project
+untitled-project/
+
+.env*
+.vercel
+.env*

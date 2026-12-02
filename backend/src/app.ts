@@ -10,7 +10,6 @@ import authPlugin from './plugins/auth.js';
 import requestContextPlugin from './plugins/request-context.js';
 import errorHandlerPlugin from './plugins/error-handler.js';
 import securityPlugin from './plugins/security.js';
-import swaggerPlugin from './plugins/swagger.js';
 import healthRoutes from './modules/health/health.routes.js';
 import authRoutes from './modules/auth/auth.routes.js';
 import usersRoutes from './modules/users/users.routes.js';
@@ -59,7 +58,13 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
   await app.register(requestContextPlugin);
   await app.register(errorHandlerPlugin);
 
-  if (docs) await app.register(swaggerPlugin);
+  // Docs are lazy-loaded so serverless deployments without /docs never load
+  // @fastify/swagger-ui, which pulls in @fastify/static (CJS) and its ESM-only
+  // content-disposition dependency — a combination that crashes on Vercel.
+  if (docs) {
+    const { default: swaggerPlugin } = await import('./plugins/swagger.js');
+    await app.register(swaggerPlugin);
+  }
 
   await app.register(underPressure, {
     healthCheck: async () => {
