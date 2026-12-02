@@ -66,14 +66,21 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
     await app.register(swaggerPlugin);
   }
 
-  await app.register(underPressure, {
-    healthCheck: async () => {
-      await app.pingDb();
-      return { database: 'up' };
-    },
-    healthCheckInterval: 5_000,
-    exposeStatusRoute: false,
-  });
+  // Backpressure sampling is only meaningful for long-lived, warmed-up servers.
+  // On Vercel every invocation may start on a cold instance where the plugin's
+  // DB health check competes with module loading and can blow past avvio's
+  // plugin timeout (AVV_ERR_PLUGIN_EXEC_TIMEOUT), failing the request with a
+  // 500 before it ever reaches a handler. /ready is the serverless equivalent.
+  if (!process.env.VERCEL) {
+    await app.register(underPressure, {
+      healthCheck: async () => {
+        await app.pingDb();
+        return { database: 'up' };
+      },
+      healthCheckInterval: 5_000,
+      exposeStatusRoute: false,
+    });
+  }
 
   await app.register(multipart, {
     limits: { fileSize: 10 * 1024 * 1024, files: 1, fields: 10 },
