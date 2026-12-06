@@ -1,5 +1,10 @@
 # Inventory Management
 
+**Live:** <https://inventory-web-4oja.onrender.com> · **API:** <https://inventory-api-wsxh.onrender.com>
+
+Hosted on Render's free tier - the first request after the service has been idle takes about 30 seconds to wake.
+
+
 A ledger-native inventory system: stock is the sum of immutable movements, not a number someone
 overwrites. Two deployables share one design language and one API contract.
 
