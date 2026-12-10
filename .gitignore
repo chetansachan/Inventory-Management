@@ -7,6 +7,7 @@ coverage/
 .DS_Store
 playwright-report/
 test-results/
+/.commandcode/
 
 # Commit history script (do not commit)
 generate-history.mjs
